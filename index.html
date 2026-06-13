@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Industry Tour & Seminars | Joshua Reponoya</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* CSS Variables for consistent theming */
+      :root {
+        --primary-bg: #f8fafc;
+        --navbar-bg: #1e293b;
+        --text-main: #334155;
+        --text-light: #64748b;
+        --accent: #3b82f6;
+        --card-bg: #ffffff;
+        --footer-bg: #475569;
+      }
+
+      /* Global Reset & Typography */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background-color: var(--primary-bg);
+        color: var(--text-main);
+        line-height: 1.6;
+      }
+
+      a {
+        text-decoration: none;
+        color: var(--accent);
+        transition: color 0.3s ease;
+      }
+
+      a:hover {
+        color: #2563eb;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: #0f172a;
+        margin-bottom: 0.5rem;
+      }
+
+      section {
+        padding: 5rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 3rem;
+        font-weight: 700;
+      }
+
+      /* Navbar */
+      nav {
+        background-color: var(--navbar-bg);
+        color: white;
+        padding: 1.5rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .logo h1 {
+        color: white;
+        font-size: 1.5rem;
+        margin: 0;
+      }
+
+      .logo p {
+        font-size: 0.85rem;
+        color: #cbd5e1;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: #cbd5e1;
+        font-weight: 600;
+      }
+
+      .nav-links a:hover {
+        color: white;
+      }
+
+      /* Overview Section */
+      .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+        border: 1px solid #e2e8f0;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      .card-header {
+        background-color: #94a3b8;
+        color: white;
+        padding: 1.5rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+
+      .card-body {
+        padding: 1.5rem;
+      }
+
+      /* Reusable Image Classes */
+      .map-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin: 1rem 0;
+        border: 1px solid #cbd5e1;
+        display: block;
+        transition: opacity 0.3s ease;
+      }
+
+      .map-image:hover {
+        opacity: 0.8;
+      }
+
+      .gallery-image {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        display: block;
+      }
+
+      ul {
+        margin-left: 1.5rem;
+        margin-top: 0.5rem;
+      }
+
+      /* Speakers Section */
+      .speakers-container {
+        background-color: #f1f5f9;
+        padding: 4rem 2rem;
+        border-radius: 16px;
+        margin-top: 2rem;
+      }
+
+      .speakers-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .speaker-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      }
+
+      .speaker-card h4 {
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .speaker-card p {
+        font-size: 0.85rem;
+        color: var(--text-light);
+      }
+
+      /* Acknowledgement & Objectives */
+      .split-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 4rem;
+        margin-top: 4rem;
+      }
+
+      .split-section h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+
+      .split-section p,
+      .split-section li {
+        text-align: justify;
+        color: var(--text-main);
+      }
+
+      /* Detailed Content Sections (Industry & Seminar) */
+      .content-section {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 3rem;
+        margin-top: 2rem;
+        align-items: start;
+      }
+
+      .content-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .content-header p {
+        color: var(--text-light);
+        font-weight: 600;
+      }
+
+      .text-block {
+        margin-bottom: 2rem;
+      }
+
+      .text-block h3 {
+        font-size: 1.3rem;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .text-block strong {
+        color: #0f172a;
+      }
+
+      .media-gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .gallery-link {
+        text-align: center;
+        display: block;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-top: 1rem;
+      }
+
+      /* Reflection */
+      .reflection-section {
+        background-color: #94a3b8;
+        color: white;
+        padding: 3rem;
+        border-radius: 12px;
+        text-align: center;
+        margin-top: 4rem;
+        font-size: 1.1rem;
+        font-weight: 300;
+      }
+
+      .reflection-section h3 {
+        color: white;
+        margin-bottom: 1rem;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--footer-bg);
+        color: white;
+        text-align: center;
+        padding: 1.5rem;
+        margin-top: 4rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .content-section {
+          grid-template-columns: 1fr;
+        }
+        .nav-container {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-container">
+        <div class="logo">
+          <h1>Industry Tour & Seminars</h1>
+          <p>Joshua Reponoya</p>
+        </div>
+        <div class="nav-links">
+          <a href="#overview">Overview</a>
+          <a href="#industry">Industry</a>
+          <a href="#seminar">Seminar</a>
+        </div>
+      </div>
+    </nav>
+
+    <section id="overview">
+      <h2 class="section-title">Overview</h2>
+      <div class="overview-grid">
+        <div class="card">
+          <div class="card-header">Industry Tour</div>
+          <div class="card-body">
+            <p><strong>Location:</strong> Media Mindanao Hub</p>
+
+            <a
+              href="https://www.google.com/maps/dir/Mindanao+Media+Hub+Davao,+3H74%2BQQ2,+Talomo,+Davao+City,+Davao+del+Sur/Mindanao+Media+Hub+Davao,+3H74%2BQQ2,+Talomo,+Davao+City,+Davao+del+Sur/@7.0644079,125.5567148,20z/data=!4m14!4m13!1m5!1m1!1s0x32f913a3796d9e03:0xf07988d8bf05b787!2m2!1d125.5568893!2d7.0643793!1m5!1m1!1s0x32f913a3796d9e03:0xf07988d8bf05b787!2m2!1d125.5568893!2d7.0643793!3e0?entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              title="Click to view full map"
+            >
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.5299239674555!2d125.55430901065668!3d7.064384616611987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32f913a3796d9e03%3A0xf07988d8bf05b787!2sMindanao%20Media%20Hub%20Davao!5e0!3m2!1sen!2sph!4v1781357866841!5m2!1sen!2sph"
+                width="600"
+                height="450"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="map-image"
+              ></iframe>
+            </a>
+
+            <p><strong>Purpose:</strong></p>
+            <ul>
+              <li>Learn how industries operate.</li>
+              <li>Learn how they utilize modern technologies.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">Seminar</div>
+          <div class="card-body">
+            <p><strong>Location:</strong> Fr. Selga Campus UIC</p>
+
+            <a
+              href="https://www.google.com/maps/place/University+of+the+Immaculate+Conception+-+Main/@7.0699631,125.5998676,19.08z/data=!4m6!3m5!1s0x32f96d7040fea619:0xc5edd89e649e05b0!8m2!3d7.0699417!4d125.6001476!16s%2Fg%2F11b66h240q?entry=ttu&g_ep=EgoyMDI2MDYxMC4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              title="Click to view full map"
+            >
+            </a>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d934.313420095043!2d125.59986755131035!3d7.0699631062657655!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32f96d7040fea619%3A0xc5edd89e649e05b0!2sUniversity%20of%20the%20Immaculate%20Conception%20-%20Main!5e0!3m2!1sen!2sph!4v1781354734599!5m2!1sen!2sph"
+              width="600"
+              height="450"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="map-image"
+            ></iframe>
+
+            <p><strong>Purpose:</strong></p>
+            <ul>
+              <li>Understand the rising technology of blockchain.</li>
+              <li>Enhance communication and client interaction skills.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="speakers-container">
+        <h2 class="section-title" style="margin-bottom: 1rem">
+          Speakers and Faculty Members
+        </h2>
+        <div class="speakers-grid">
+          <div class="speaker-card">
+            <h4>Clyde Allan Pudpu</h4>
+            <p>Engineer at PTV Davao, Mindanao Media Hub</p>
+          </div>
+          <div class="speaker-card">
+            <h4>Rannie Claire Cardino</h4>
+            <p>IT Staff at PTV Davao, Mindanao Media Hub</p>
+          </div>
+          <div class="speaker-card">
+            <h4>Kimberly Cabagti</h4>
+            <p>MIS Staff from UIC Fr. Selga Campus</p>
+          </div>
+          <div class="speaker-card">
+            <h4>Ronald Pelayo Maslog</h4>
+            <p>Member of GDGOC from UIC CCS</p>
+          </div>
+          <div class="speaker-card">
+            <h4>Lemuel Abellana</h4>
+            <p>Member of GDGOC from UIC CCS</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-section">
+        <div>
+          <h3>Acknowledgement</h3>
+          <p>
+            I would like to acknowledge our school’s industry partner, PTV News,
+            for welcoming and guiding us through their facilities. Additionally,
+            I want to thank all the speakers from the seminar for sharing their
+            knowledge with clear and engaging presentations.
+          </p>
+        </div>
+        <div>
+          <h3>Objectives</h3>
+          <ul>
+            <li>
+              To gain insight into how industries operate on a daily basis and
+              how they utilize technology.
+            </li>
+            <li>
+              To enhance our technical knowledge of new and rising technologies,
+              specifically blockchain.
+            </li>
+            <li>
+              To improve our soft skills by understanding effective ways to
+              communicate and interact with clients.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr
+      style="
+        border: 0;
+        border-top: 1px solid #e2e8f0;
+        max-width: 1200px;
+        margin: 0 auto;
+      "
+    />
+
+    <section id="industry">
+      <div class="content-header">
+        <h2>Industry Tour: Mindanao Media Hub PTV</h2>
+        <p>Speakers: Clyde Allan Pudpu & Rannie Claire Cardino</p>
+      </div>
+
+      <div class="content-section">
+        <div class="text-content">
+          <div class="text-block">
+            <h3>Background</h3>
+            <p>
+              PTV News is a television broadcasting network that delivers news
+              and public information to viewers. It operates news production
+              facilities, studios, and technical systems that enable the
+              delivery of live and recorded broadcasts.
+            </p>
+          </div>
+
+          <div class="text-block">
+            <h3>Schedule</h3>
+            <ul>
+              <li>
+                <strong>Arrival:</strong> After arriving at Mindanao Media Hub,
+                we were warmly greeted by the staff members.
+              </li>
+              <li>
+                <strong>Tour #1:</strong> Guided tour of the NewsRoom and Green
+                Screen Studio, including a demonstration of chroma key
+                technology and photo opportunities.
+              </li>
+              <li>
+                <strong>Demonstration:</strong> Observation of a live news
+                broadcast and real-time production processes, followed by a Q&A
+                session.
+              </li>
+              <li>
+                <strong>Tour #2:</strong> Tour of the Control Room and other
+                operational areas, including an overview of broadcasting
+                equipment and facilities.
+              </li>
+              <li>
+                <strong>Exit:</strong> Return to the bus and depart from the
+                facility.
+              </li>
+            </ul>
+          </div>
+
+          <div class="text-block">
+            <h3>Summary</h3>
+            <p>
+              The tour showcased many aspects of operating a live broadcasting
+              news station. We saw various parts of the station including the
+              green screen room, control room, servers, and more. It
+              demonstrated live news performance alongside technical aspects
+              like live video editing, teleprompters, and lighting systems.
+            </p>
+          </div>
+
+          <div class="text-block">
+            <h3>Technologies Observed</h3>
+            <ul>
+              <li>
+                <strong>Green Screen Technology (Chroma Keying):</strong> Used
+                to replace the green background with virtual news sets and
+                graphics.
+              </li>
+              <li>
+                <strong>Control Room Systems:</strong> Used for managing
+                cameras, video switching, audio, lighting, and live broadcasts.
+              </li>
+              <li>
+                <strong>Broadcast Servers:</strong> Store and manage video
+                content, graphics, and program materials.
+              </li>
+              <li>
+                <strong>Video Editing Systems:</strong> Enable real-time editing
+                and switching of content during live broadcasts.
+              </li>
+              <li>
+                <strong>Teleprompter Systems:</strong> Allow news presenters to
+                read scripts while maintaining eye contact with the camera.
+              </li>
+              <li>
+                <strong>Microwave Transmission Technology:</strong> Used for
+                transmitting audio and video signals between locations and
+                broadcasting facilities.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="media-gallery">
+          <img
+            src="./public/images/PTV-Up.jpg"
+            alt="Studio Photo 1"
+            class="gallery-image"
+          />
+          <img
+            src="./public/images/PTV-Mid.jpg"
+            alt="Group Photo"
+            class="gallery-image"
+          />
+          <img
+            src="./public/images/PTV-Down.jpg"
+            alt="Control Room Photo"
+            class="gallery-image"
+          />
+
+          <a
+            href="https://drive.google.com/drive/folders/1HafPuINtqH8aRLtzQ2gBOaE4pm4z521G?usp=sharing"
+            target="_blank"
+            class="gallery-link"
+            >🔗 View Gallery Link</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <hr
+      style="
+        border: 0;
+        border-top: 1px solid #e2e8f0;
+        max-width: 1200px;
+        margin: 0 auto;
+      "
+    />
+
+    <section id="seminar">
+      <div class="content-header">
+        <h2>Seminar: UIC Fr. Selga Campus</h2>
+        <p>
+          Speakers: Ronald Pelayo Maslog, Lemuel Abellana & Kimberly Cabagti
+        </p>
+      </div>
+
+      <div class="content-section">
+        <div class="text-content">
+          <div class="text-block">
+            <h3>Breakdown</h3>
+            <ul>
+              <li>
+                <strong
+                  >Introduction of Blockchain & Traditional vs. Decentralized
+                  Blockchains:</strong
+                >
+                The seminar started with a core discussion defining blockchain.
+              </li>
+              <li>
+                <strong>Application of Blockchain:</strong> The seminar then
+                moved into real-world use cases of how the blockchain is used.
+              </li>
+              <li>
+                <strong>Integration of Blockchain:</strong> Lastly, it was
+                explained how blockchain architectures are practically
+                implemented.
+              </li>
+              <li>
+                <strong>Activity:</strong> To close off, we had a presentation
+                activity that involved creating a prototype utilizing blockchain
+                technology concepts.
+              </li>
+              <li>
+                <strong>Client-Facing Mindset Seminar:</strong> After the
+                blockchain presentation, Ms. Kimberly gave us the final seminar
+                on how to interact effectively with clients.
+              </li>
+            </ul>
+          </div>
+
+          <div class="text-block">
+            <h3>Summary</h3>
+            <p>
+              The seminar heavily focused on blockchain, a technology that
+              rivals centralized data repositories by ensuring everyone can see
+              a shared set of data. The activity involved a group task where
+              students designed a simple prototype using blockchain technology
+              as a core feature. Lastly, Ms. Kimberly shared her professional
+              insights on how to manage clients, properly engage in
+              conversation, and listen actively.
+            </p>
+          </div>
+
+          <div class="text-block">
+            <h3>Technologies Discussed</h3>
+            <ul>
+              <li>
+                <strong>Blockchain:</strong> This was the highlight topic
+                discussed extensively by speakers Sir Ronald Maslog and Sir
+                Lemuel Abellana.
+              </li>
+              <li>
+                <strong>Cryptocurrency:</strong> Mentioned by Sir Lemuel when
+                demonstrating his award-winning application that utilizes QR
+                codes.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="media-gallery">
+          <img
+            src="./public/images/Seminar-Up.jpg"
+            alt="Seminar Presentation"
+            class="gallery-image"
+          />
+          <img
+            src="./public/images/Seminar-Down.jpg"
+            alt="Workshop Activity"
+            class="gallery-image"
+          />
+
+          <a
+            href="https://drive.google.com/drive/folders/1HafPuINtqH8aRLtzQ2gBOaE4pm4z521G?usp=sharing"
+            target="_blank"
+            class="gallery-link"
+            >🔗 View Gallery Link</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="reflection-section">
+        <h3>Reflection</h3>
+        <p>
+          After attending and participating in all the seminars along with the
+          industry tour, I gained a profound understanding of how industries
+          work and how they leverage modern technologies. Learning about rising
+          technologies like blockchain—and understanding how they differ from or
+          solve current systemic problems—has significantly enhanced my skills
+          on a technical level.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>JoshuaReponoya@2026</p>
+    </footer>
+  </body>
+</html>
